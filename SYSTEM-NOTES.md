@@ -39,6 +39,7 @@ Facts about specific systems that agents learned the hard way. Agents read this 
 
 - 2026-11-16: `list_events` on a scheduled task's session fails with `elevated_session_untrusted_device`, and creating a one-time test task was blocked by auto mode → verify a scheduled run from repo state (`git log --format='%cn'`: committer `GitHub` means a web upload or API commit, not a git push).
 - 2026-11-16: `update_trigger` on a task tied to the user's Mac returns `needs_device_approval` for any prompt change, and those tasks run on the Mac, not in a cloud container → hand the user the new prompt to apply on the Mac. Name, schedule and enabled changes need no approval.
+- 2026-11-21: The old `premier-sales-agent` branch held two customer email addresses in this public repo, and its daily-run file had drifted far from the live Sales Daily task, which runs from its own prompt with no plugins → read a task's live prompt with `list_triggers` instead of trusting a repo copy. Each `list_triggers` page is large because it lists every connector, so stop paging once you find the task.
 
 ## Hostinger
 
