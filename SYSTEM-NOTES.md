@@ -19,6 +19,7 @@ Facts about specific systems that agents learned the hard way. Agents read this 
 - 2026-11-24 (main): `git push` got a 403 "Claude doesn't have GitHub access" while `gh api` reads still worked → the user reconnects GitHub on claude.ai. Don't route around it with an API file upload, which can drop a script's 100755 mode.
 - 2026-11-24 (main): The user's Mac attached through `request_computer_folder` (folder "Claude Folder", not a checkout of this repo), but its sandbox blocked `github.com` and `api.github.com`, and its `gh` token was invalid → a branch delete can't run there either. The repo has "Automatically delete head branches" on, which removed the session branch after each merge.
 - 2026-11-30 (main): `gh api repos/{owner}/{repo}/rules/branches/premier-sales-agent` lists the `no-delete` ruleset's deletion rule, and that ruleset has no bypass actors (`current_user_can_bypass: never`). So GitHub rejects deleting any branch outside `agent/` and `claude/`, for the owner too (read from the ruleset, no delete tried) → hand the user three steps: exclude the branch in `no-delete` on github.com, delete it, then remove the exclusion.
+- 2026-11-30 (main): With the GitHub MCP retired, `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge` was denied by the auto mode classifier as destructive, even for an own-session docs-only pull request the standing merge rule covers → leave the pull request ready for review, give the user its link to merge, and don't route around the denial.
 
 ## Plugin evals (`claude plugin eval`)
 
